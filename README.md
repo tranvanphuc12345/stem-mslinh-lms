@@ -2,6 +2,8 @@
 
 Hệ thống quản lý học tập viết bằng Flask và SQLite, gồm đăng ký khóa học có xét duyệt, bài giảng video, theo dõi tiến độ, bài kiểm tra và dashboard dành cho giáo viên/quản trị viên.
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Ftranvanphuc12345%2Fstem-mslinh-lms)
+
 ## Chức năng chính
 
 - Phân quyền học viên, giáo viên và quản trị viên.
