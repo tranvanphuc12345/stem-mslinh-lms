@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}{{ quiz.title }}{% endblock %}
+{% block content %}
+<section class="container narrow section">
+  <a href="{{ url_for('learn',lesson_id=quiz.lesson_id) }}">← Quay lại bài học</a>
+  <span class="eyebrow">BÀI KIỂM TRA THỰC HÀNH</span>
+  <h1>{{ quiz.title }}</h1>
+  <p>Điểm đạt: {{ quiz.pass_percent }}%. Sau khi nộp, giảng viên sẽ chấm và gửi nhận xét.</p>
+  {% if latest_attempt and latest_attempt.status=='pending_review' %}
+    <div class="application-status pending"><strong>Bài đã nộp và đang chờ chấm</strong></div>
+  {% else %}
+  <form method="post" class="quiz-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {% for question in questions %}
+    <fieldset>
+      {% if question.image_path %}<img class="exercise-image" src="{{ question.image_path }}" alt="Hình minh họa câu hỏi">{% endif %}
+      <legend><span>{{ loop.index }}</span>{{ question.prompt }}</legend>
+      {% if question.question_type=='text' %}
+        <textarea name="question_{{ question.id }}_text" required placeholder="Nhập câu trả lời của bạn..."></textarea>
+      {% else %}
+        {% for option in options[question.id] %}<label class="option"><input type="radio" name="question_{{ question.id }}" value="{{ option.id }}" required><span>{{ option.label }}</span></label>{% endfor %}
+      {% endif %}
+    </fieldset>
+    {% endfor %}
+    <button class="button" type="submit">Nộp bài cho giảng viên</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

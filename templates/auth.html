@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Đăng nhập' if mode=='login' else 'Đăng ký' }} | STEM MSLINH{% endblock %}
+{% block content %}
+<section class="auth-page"><form class="panel auth-card" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <span class="eyebrow">TÀI KHOẢN</span><h1>{{ 'Đăng nhập' if mode=='login' else 'Tạo tài khoản học viên' }}</h1>
+  {% if mode=='register' %}<label>Họ và tên<input name="name" required minlength="2" autocomplete="name"></label>{% endif %}
+  <label>Email<input type="email" name="email" required autocomplete="email"></label>
+  <label>Mật khẩu<input type="password" name="password" required minlength="6" autocomplete="{{ 'current-password' if mode=='login' else 'new-password' }}"></label>
+  <button class="button block" type="submit">{{ 'Đăng nhập' if mode=='login' else 'Đăng ký' }}</button>
+  <p class="muted">{% if mode=='login' %}Chưa có tài khoản? <a href="{{ url_for('register') }}">Đăng ký ngay</a>{% else %}Đã có tài khoản? <a href="{{ url_for('login') }}">Đăng nhập</a>{% endif %}</p>
+</form></section>
+{% endblock %}

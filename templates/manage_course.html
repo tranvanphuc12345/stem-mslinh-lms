@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block title %}Quản lý {{ course.title }}{% endblock %}
+{% block content %}
+<section class="container section">
+  <a href="{{ url_for('manage') }}">← Tất cả lớp học</a><span class="eyebrow">QUẢN LÝ TIẾN ĐỘ</span><h1>{{ course.title }}</h1>
+  <h2>Nội dung</h2><a class="button small" href="{{ url_for('create_lesson',course_id=course.id) }}">+ Thêm bài học</a>
+  <div class="lesson-list admin-lessons">{% for lesson in lessons %}<div class="lesson-row"><div class="lesson-number">{{ lesson.position }}</div><div class="lesson-main"><strong>{{ lesson.title }}</strong><small>{{ lesson.question_count }} câu hỏi</small></div><a href="{{ url_for('create_question',lesson_id=lesson.id) }}">+ Thêm câu hỏi</a></div>{% else %}<p>Chưa có bài học.</p>{% endfor %}</div>
+  <h2>Học viên</h2><p>Bấm vào tên học viên để xem mục tiêu đăng ký và lịch sử truy cập hằng ngày.</p>
+  <div class="table-wrap"><table><thead><tr><th>Học viên</th><th>Email</th><th>Tiến độ</th><th>Bài gần nhất</th><th>Ngày đăng ký</th></tr></thead><tbody>
+  {% for student in students %}{% set pct=(student.completed_lessons*100/student.total_lessons) if student.total_lessons else 0 %}<tr><td><a href="{{ url_for('student_detail',user_id=student.id) }}"><strong>{{ student.name }}</strong></a></td><td>{{ student.email }}</td><td><div class="progress"><span style="width:{{ pct }}%"></span></div>{{ student.completed_lessons }}/{{ student.total_lessons }} bài ({{ pct|round|int }}%)</td><td>{{ 'Bài '~student.last_position if student.last_position else 'Chưa hoàn thành bài nào' }}</td><td>{{ student.enrolled_at[:10] }}</td></tr>{% else %}<tr><td colspan="5">Chưa có học viên đăng ký.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>{% endblock %}

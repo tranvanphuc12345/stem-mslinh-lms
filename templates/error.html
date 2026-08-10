@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block title %}Lỗi {{ code }}{% endblock %}{% block content %}<section class="auth-page"><div class="panel auth-card center"><span class="error-code">{{ code }}</span><h1>{{ message }}</h1><a class="button" href="{{ url_for('home') }}">Về trang chủ</a></div></section>{% endblock %}

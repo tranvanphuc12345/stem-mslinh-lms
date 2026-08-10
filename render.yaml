@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: stem-mslinh-lms
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: LMS_SECRET_KEY
+        generateValue: true
+      - key: LMS_ADMIN_EMAIL
+        value: admin@stemmslinh.edu.vn
+      - key: LMS_ADMIN_PASSWORD
+        sync: false
